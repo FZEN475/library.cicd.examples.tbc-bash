@@ -1,0 +1,73 @@
+include:
+
+  - component: $CI_SERVER_FQDN/library/to-be-continuous/Bash/gitlab-ci-bash@master
+    inputs:
+    ## shellcheck
+      # description: Disable ShellCheck
+      # default: false
+      # BASH_SHELLCHECK_DISABLED
+      shellcheck-disabled: false
+      # description: The Docker image used to run [ShellCheck](https://github.com/koalaman/shellcheck)
+      # default: docker.io/koalaman/shellcheck-alpine:stable
+      # BASH_SHELLCHECK_IMAGE
+      shellcheck-image: docker.io/koalaman/shellcheck-alpine:stable
+      # description: Shell file(s) or pattern(s) to analyse
+      # default: '**/*.sh'
+      # BASH_SHELLCHECK_FILES
+      shellcheck-files: "./scripts/demo.sh"
+      # description: ShellCheck [options](https://github.com/koalaman/shellcheck/blob/master/shellcheck.1.md)
+      # default: ''
+      # BASH_SHELLCHECK_OPTS
+      shellcheck-opts: ""
+    ## bats
+      # description: Enable Bats
+      # default: false
+      # BASH_BATS_ENABLED
+      ## 
+      bats-enabled: true
+      # description: The Docker image used to run [Bats](https://hub.docker.com/r/bats/bats)
+      # default: docker.io/bats/bats:latest
+      # BASH_BATS_IMAGE
+      bats-image: "docker.io/bats/bats:latest"
+      # description: The path to a Bats test file, or the path to a directory containing Bats test files
+      # default: tests
+      # BASH_BATS_TESTS
+      bats-tests: "tests"
+      # description: Bats [options](https://bats-core.readthedocs.io/en/stable/usage.html)
+      # default: ''
+      # BASH_BATS_OPTS
+      ## --trace --verbose-run при ошибках показывает, где упал скрипт
+      bats-opts: "--trace --verbose-run"
+      # description: |-
+      #   Coma separated list of Bats [libraries and add-ons](https://bats-core.readthedocs.io/en/stable/writing-tests.html#libraries-and-add-ons)
+      #   Formatted as: `lib_name_1@archive_url_1 lib_name_2@archive_url_2 ...`
+      #   Example: `bats-support@https://github.com/bats-core/bats-support/archive/v0.3.0.zip bats-assert@https://github.com/bats-core/bats-assert/archive/v2.0.0.zip`
+      # default: ''
+      # BASH_BATS_OPTS
+      bats-libraries: "bats-support@https://github.com/bats-core/bats-support/archive/v0.3.0.zip bats-assert@https://github.com/bats-core/bats-assert/archive/v2.1.0.zip"
+    ## coverage
+      # description: Set to `true` to enable coverage measurement. [Using Bashcov](https://github.com/infertux/bashcov)
+      # default: false
+      # BASH_COVERAGE_ENABLED
+      coverage-enabled: true
+      # description: |-
+      #   Comma separated list of coverage report [formatters](https://github.com/simplecov-ruby/simplecov/blob/main/doc/alternate-formatters.md) and optional library/package name.
+      #   Formatted as: `package-name1@formatter-class1, package-name2@formatter-class2 ...`
+      #   Example: `simplecov-csv@SimpleCov::Formatter::CSVFormatter, SimpleCov::Formatter::SimpleFormatter`
+      # default: "SimpleCov::Formatter::SimpleFormatter"
+      # BASH_COVERAGE_FORMATTERS
+      coverage-formatters: "SimpleCov::Formatter::SimpleFormatter"
+      # description: Glob pattern of files to track coverage
+      # default: '**/*.sh'
+      # BASH_COVERAGE_TRACK_FILES
+      coverage-track-files: "./scripts/demo.sh"
+      # description: Comma separated list of files and directories to filter out from your coverage data (e.g. 'tests/*, .tools' ).
+      # default: ''
+      # BASH_COVERAGE_FILTERS
+      coverage-filters: "/tmp/, tests/*., .tools"
+
+stages:
+  - build                                # bash-shellcheck, bash-bats
+
+
+
